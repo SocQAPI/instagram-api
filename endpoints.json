@@ -1440,6 +1440,47 @@
         ],
         "description": "Provide one keyword in query; a leading # is optional. results_limit sets how many hashtags to return (default 50, up to 100)."
       }
+    },
+    {
+      "publicId": "instagram/user-about",
+      "name": "Instagram Account Age Checker API",
+      "description": "Check when an Instagram account joined from its username, with the country it is based in, the month it was verified and how many times it changed its username.",
+      "method": "POST",
+      "path": "/v1/instagram/user-about",
+      "payload": "payloads/user-about.json",
+      "launchedAt": "2026-11-20",
+      "price": "0.5 credits ($0.0025) per call",
+      "billing": {
+        "baseCredits": 0.5,
+        "mode": "fixed"
+      },
+      "docsUrl": "https://docs.socq.ai/api-manual/instagram/user-about",
+      "landingUrl": "https://socq.ai/apis/instagram/user-about",
+      "required": [
+        "username"
+      ],
+      "requiredAnyOf": [],
+      "mutuallyExclusive": [],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "callback_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "username": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Public Instagram username, with an optional leading @.",
+            "pattern": "^@?[A-Za-z0-9._]{1,30}$"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "description": "Provide a public Instagram username. Returns one row from the account's About this account panel: the country it is based in, the month it joined, the month it was verified and how many times it has changed its username."
+      }
     }
   ]
 }

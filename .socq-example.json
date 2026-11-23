@@ -3,7 +3,7 @@
   "templateVersion": "2.0.0",
   "kind": "platform",
   "platform": "instagram",
-  "endpointCount": 25,
+  "endpointCount": 26,
   "endpoints": [
     "instagram/followers-count",
     "instagram/posts",
@@ -29,7 +29,8 @@
     "instagram/location-info",
     "instagram/location-posts",
     "instagram/location-search",
-    "instagram/search-hashtags"
+    "instagram/search-hashtags",
+    "instagram/user-about"
   ],
   "landingPage": "https://socq.ai/apis/instagram",
   "docsPage": "https://docs.socq.ai/api-manual/instagram/overview",

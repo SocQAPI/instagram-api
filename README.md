@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB)](LICENSE)
 [![Check examples](https://github.com/SocQAPI/instagram-api/actions/workflows/check.yml/badge.svg)](https://github.com/SocQAPI/instagram-api/actions/workflows/check.yml)
 
-25 endpoints for public Instagram data through one SocQ API key, with runnable cURL, Node.js and Python examples and a valid request body for every endpoint.
+26 endpoints for public Instagram data through one SocQ API key, with runnable cURL, Node.js and Python examples and a valid request body for every endpoint.
 
 [Browse Instagram APIs](https://socq.ai/apis/instagram?utm_source=github&utm_medium=readme&utm_campaign=socq-instagram-api) · [Get an API key](https://socq.ai/dashboard/api-key?utm_source=github&utm_medium=readme&utm_campaign=socq-instagram-api) · [Documentation](https://docs.socq.ai/api-manual/instagram/overview) · [All SocQ examples](https://github.com/SocQAPI/socq-examples)
 
@@ -41,6 +41,7 @@ Prices are in SocQ credits; 1 credit = $0.005.
 | [Instagram Location Posts API](#instagram-location-posts-api) | `instagram/location-posts` | Collect public posts and reels tagged at an Instagram location by ID or URL, returning captions, authors, likes, comments, media, and timestamps, ordered by top or recent. | 0.5 credits ($0.0025) per result | 2026-11-09 |
 | [Instagram Location Search API](#instagram-location-search-api) | `instagram/location-search` | Search Instagram locations by place name or by latitude and longitude, returning location IDs with names, addresses, cities, and coordinates for follow-up lookups. | 0.5 credits ($0.0025) per call | 2026-11-09 |
 | [Instagram Hashtag Search API](#instagram-hashtag-search-api) | `instagram/search-hashtags` | Search Instagram hashtags by keyword and get the matching tags with their IDs, tag page links, and the number of posts using each one. | 0.5 credits ($0.0025) per result | 2026-11-09 |
+| [Instagram Account Age Checker API](#instagram-account-age-checker-api) | `instagram/user-about` | Check when an Instagram account joined from its username, with the country it is based in, the month it was verified and how many times it changed its username. | 0.5 credits ($0.0025) per call | 2026-11-20 |
 
 ## Quick start
 
@@ -901,6 +902,36 @@ curl -X POST "https://api.socq.ai/v1/instagram/search-hashtags" \
 ```
 
 Full docs: [https://docs.socq.ai/api-manual/instagram/search-hashtags](https://docs.socq.ai/api-manual/instagram/search-hashtags) · Landing page: [socq.ai/apis/instagram/search-hashtags](https://socq.ai/apis/instagram/search-hashtags?utm_source=github&utm_medium=readme&utm_campaign=socq-instagram-api)
+
+### Instagram Account Age Checker API
+
+Check when an Instagram account joined from its username, with the country it is based in, the month it was verified and how many times it changed its username.
+
+- **Request:** `POST https://api.socq.ai/v1/instagram/user-about`
+- **publicId:** `instagram/user-about`
+- **Price:** 0.5 credits ($0.0025) per call
+- **Launched:** 2026-11-20
+- **Example body:** [`payloads/user-about.json`](payloads/user-about.json)
+
+Read the "About this account" panel Instagram shows on profiles. For a username you get the month the account joined Instagram, the country Instagram lists as where it is based, the month it was verified, how many times it has changed its username and how many accounts Instagram lists as sharing a large part of its followers. These details come from Instagram's own account records, which makes them useful for vetting influencers before a deal, spotting recently created or renamed accounts and checking where a brand or creator actually operates.
+
+Provide a public Instagram username. Returns one row from the account's About this account panel: the country it is based in, the month it joined, the month it was verified and how many times it has changed its username.
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `callback_url` | string (uri) | No | - |
+| `username` | string | Yes | Public Instagram username, with an optional leading @. (pattern `^@?[A-Za-z0-9._]{1,30}$`) |
+
+```bash
+curl -X POST "https://api.socq.ai/v1/instagram/user-about" \
+  -H "Authorization: Bearer $SOCQ_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "username": "meta"
+}'
+```
+
+Full docs: [https://docs.socq.ai/api-manual/instagram/user-about](https://docs.socq.ai/api-manual/instagram/user-about) · Landing page: [socq.ai/apis/instagram/user-about](https://socq.ai/apis/instagram/user-about?utm_source=github&utm_medium=readme&utm_campaign=socq-instagram-api)
 
 ## Repository contents
 
